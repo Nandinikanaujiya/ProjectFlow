@@ -12,12 +12,16 @@ const SERVICES = [
 ];
 
 const RESET = '\x1b[0m';
+const BOLD = '\x1b[1m';
+const GREEN = '\x1b[32m';
+const CYAN = '\x1b[36m';
 const runningProcesses = [];
 
 console.log('====================================================');
 console.log('       Starting ProjectFlow Microservices Hub        ');
 console.log('====================================================');
 
+// Start all backend microservices & Gateway
 SERVICES.forEach(({ name, script, port, color }) => {
   const fullPath = path.resolve(__dirname, '..', script);
   const proc = spawn(process.execPath, [fullPath], {
@@ -46,8 +50,43 @@ SERVICES.forEach(({ name, script, port, color }) => {
   runningProcesses.push(proc);
 });
 
+// Start Frontend Client (Vite) concurrently
+const viteBin = path.resolve(__dirname, '..', 'frontend', 'client', 'node_modules', 'vite', 'bin', 'vite.js');
+const clientCwd = path.resolve(__dirname, '..', 'frontend', 'client');
+
+const clientProc = spawn(process.execPath, [viteBin, '--port', '3000'], {
+  cwd: clientCwd,
+  env: { ...process.env }
+});
+
+clientProc.stdout.on('data', (data) => {
+  const lines = data.toString().trim().split('\n');
+  lines.forEach(line => {
+    console.log(`\x1b[35m[Frontend:3000]\x1b[0m ${line}`);
+  });
+});
+
+clientProc.stderr.on('data', (data) => {
+  const lines = data.toString().trim().split('\n');
+  lines.forEach(line => {
+    console.error(`\x1b[35m[Frontend:3000:ERR]\x1b[0m ${line}`);
+  });
+});
+
+runningProcesses.push(clientProc);
+
+// Print helpful banner with clickable URL
+setTimeout(() => {
+  console.log('\n' + BOLD + GREEN + '====================================================' + RESET);
+  console.log(BOLD + GREEN + '         ProjectFlow is Live and Ready!             ' + RESET);
+  console.log(BOLD + GREEN + '====================================================' + RESET);
+  console.log(`  👉 ${BOLD}Open Frontend in Browser:${RESET}  ${CYAN}http://localhost:3000${RESET}`);
+  console.log(`  👉 ${BOLD}API Gateway:${RESET}               ${CYAN}http://localhost:5000${RESET}`);
+  console.log(BOLD + GREEN + '====================================================' + RESET + '\n');
+}, 1500);
+
 function cleanup() {
-  console.log('\nShutting down ProjectFlow microservices...');
+  console.log('\nShutting down ProjectFlow microservices and client...');
   runningProcesses.forEach(p => {
     try {
       p.kill();

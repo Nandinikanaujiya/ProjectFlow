@@ -1,19 +1,19 @@
 [
   {
-    "_id": "999bcee822431887db3370ed",
-    "projectId": "91c22b3a5381ee085ce4d576",
+    "_id": "498fff985233570c902aac76",
+    "projectId": "1bcd6c53e66a60ff418de4e5",
     "repoOwner": "projectflow-team",
     "repoName": "academic-capstone-project",
     "repoFullName": "projectflow-team/academic-capstone-project",
     "repoUrl": "https://github.com/projectflow-team/academic-capstone-project",
-    "stars": 12,
-    "forks": 3,
-    "openIssues": 2,
-    "lastSyncedAt": "2026-09-15T20:06:50.187Z",
+    "stars": 24,
+    "forks": 7,
+    "openIssues": 3,
+    "lastSyncedAt": "2026-09-19T12:35:57.902Z",
     "syncStatus": "synced",
     "useDemoMode": true,
     "stats": {
-      "totalCommits": 10,
+      "totalCommits": 14,
       "totalPRs": 5,
       "mergedPRs": 3,
       "openPRs": 1,
@@ -21,8 +21,6 @@
       "openIssues": 1,
       "totalContributors": 4
     },
-    "createdAt": "2026-09-15T19:54:09.228Z",
-    "updatedAt": "2026-09-15T20:06:50.190Z",
-    "syncError": null
+    "createdAt": "2026-09-19T12:47:57.902Z"
   }
 ]
