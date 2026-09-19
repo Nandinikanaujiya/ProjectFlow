@@ -12,7 +12,9 @@
     "dev:task": "node services/task/server.js",
     "dev:evaluation": "node services/evaluation/server.js",
     "dev:integration": "node services/integration/server.js",
-    "dev:notification": "node services/notification/server.js"
+    "dev:notification": "node services/notification/server.js",
+    "client": "npm --prefix frontend/client run dev",
+    "client:build": "npm --prefix frontend/client run build"
   },
   "dependencies": {
     "amqplib": "^0.10.4",
