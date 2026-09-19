@@ -68,5 +68,15 @@
     "status": "active",
     "department": "Computer Science & Engineering",
     "createdAt": "2026-09-19T12:47:54.227Z"
+  },
+  {
+    "_id": "c05ac03855b7cbf313a06f12",
+    "name": "NANDINI KANAUJIYA",
+    "email": "20251651061@iiitvadodara.ac.in",
+    "passwordHash": "$2a$10$em3aYPte0gBTk15Dm4r0juJatK1L411F4Jx.HBv9uM7Mb8nBPT.w6",
+    "role": "Student",
+    "status": "active",
+    "department": "Computer Science & Engineering",
+    "createdAt": "2026-09-19T13:33:36.467Z"
   }
 ]

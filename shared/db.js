@@ -2,6 +2,7 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const { MongoClient } = require('mongodb');
+require('dotenv').config({ path: path.resolve(__dirname, '..', '.env') });
 
 function generateId() {
   return crypto.randomBytes(12).toString('hex');
@@ -218,20 +219,33 @@ class EmbeddedCollection {
 }
 
 async function createDatabase(serviceName, dbName) {
-  const mongoUri = process.env.MONGODB_URI || `mongodb://localhost:27017/${dbName}`;
+  const mongoUri = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017';
   let client = null;
   let useMongo = false;
 
-  try {
-    client = new MongoClient(mongoUri, { serverSelectionTimeoutMS: 1200 });
-    await client.connect();
-    // Verify connection by pinging
-    await client.db(dbName).command({ ping: 1 });
-    useMongo = true;
-    console.log(`[${serviceName}] Connected to external MongoDB (${dbName})`);
-  } catch (err) {
-    useMongo = false;
-    console.log(`[${serviceName}] MongoDB offline (${err.message}). Using isolated embedded database for '${dbName}'.`);
+  if (process.env.MONGODB_URI || process.env.USE_MONGODB === 'true') {
+    try {
+      client = new MongoClient(mongoUri, { serverSelectionTimeoutMS: 2000 });
+      await client.connect();
+      await client.db(dbName).command({ ping: 1 });
+      useMongo = true;
+      console.log(`[${serviceName}] Database connected: Live MongoDB active ('${dbName}')`);
+    } catch (err) {
+      useMongo = false;
+      console.log(`[${serviceName}] Live MongoDB unavailable (${err.message}). Falling back to persistent database ('${dbName}').`);
+    }
+  } else {
+    // Check if local MongoDB is running on default port 27017
+    try {
+      client = new MongoClient(mongoUri, { serverSelectionTimeoutMS: 800 });
+      await client.connect();
+      await client.db(dbName).command({ ping: 1 });
+      useMongo = true;
+      console.log(`[${serviceName}] Database connected: Local MongoDB active ('${dbName}')`);
+    } catch (err) {
+      useMongo = false;
+      console.log(`[${serviceName}] Database connected: Local persistent storage active ('${dbName}')`);
+    }
   }
 
   if (useMongo) {
