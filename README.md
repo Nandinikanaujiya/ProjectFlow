@@ -147,7 +147,7 @@ curl http://localhost:5000/health
 
 This repository is pre-configured with `netlify.toml` and `_redirects` for turnkey deployment on Netlify:
 
-1. **Import Repository**: In your Netlify dashboard, connect `mishralok794/ProjectFlow`.
+1. **Import Repository**: In your Netlify dashboard, connect your GitHub repository (`Nandinikanaujiya/ProjectFlow`).
 2. **Build Settings**: Netlify automatically detects the configuration from `netlify.toml`:
    - **Base directory**: `client`
    - **Build command**: `npm run build`
@@ -156,27 +156,39 @@ This repository is pre-configured with `netlify.toml` and `_redirects` for turnk
 4. **API Integration**:
    - Netlify hosts the frontend only. The API gateway and Auth, Project, Integration, Task, Evaluation, and Notification services need a separate backend host, with a reachable MongoDB instance.
    - Configure the backend services with `MONGODB_URI`, a private `JWT_SECRET`, and each service's `*_SERVICE_URL` gateway setting. The gateway must be the public API entry point.
-   - Set `VITE_API_URL=https://your-backend-api.com/api` in Netlify Site Settings, using the deployed gateway URL. Without this setting and a running backend, `/api` requests fall through to the single-page app and return HTML.
-   - The Faculty Teaching Workspace, team messaging, profile saves, and live GitHub evidence require the live backend. In a static preview, these API-backed actions are unavailable.
+   - Set `VITE_API_URL=https://your-backend-api.com/api` in Netlify Site Settings, using the deployed gateway URL.
 
+## Demo Accounts
 
-## Documentation
+All test accounts share the default password `password123`:
+
+| Role | Email | Password | Access & Features |
+|---|---|---|---|
+| **Coordinator** | `coordinator@projectflow.edu` | `password123` | Institution setup, batches, sessions, faculty assignments |
+| **Faculty** | `dr.harrison@projectflow.edu` | `password123` | Class teams, GitHub evidence review, rubric scoring |
+| **Faculty (Course Instructor)** | `dr.sharma@projectflow.edu` | `password123` | CS543 Web Services instructor, lab submissions |
+| **Student (Team Lead)** | `alex.chen@student.edu` | `password123` | Team management, task assignments, GitHub commits |
+| **Student** | `priya.patel@student.edu` | `password123` | Team collaboration, milestone deliverables, tasks |
+| **Admin** | `admin@projectflow.edu` | `admin123` | System oversight and criteria configuration |
+
+## Documentation & Lab Experiments
 
 Project documentation is organized in the `docs/` directory and includes:
 
-- SRS
-- UML
-- API documentation
-- Architecture design notes
-
-## Notes
-
-This repository is structured as a modular microservice platform for academic software lifecycle management and evaluation. It is intended to be extended with additional services, integrations, and UX improvements as the project evolves.
+- **Assignment 1**: Software Requirements Specification (SRS) (`docs/ProjectFlow_Assignment_1_SRS.docx`)
+- **Assignment 2**: Software Process Model Comparison (`docs/ProjectFlow_Assignment_2_Software_Process_Model_Comparison.docx`)
+- **Assignment 3**: Use Case Diagram & System Specifications (`docs/ProjectFlow_Assignment_3_Use_Case_Diagram.png`)
+- **Assignment 4**: Data Flow Diagrams (DFD Levels 0, 1, 2) (`docs/ProjectFlow_Assignment_4_DFD.docx`)
+- **Assignment 5**: UML Class Diagrams (`docs/projectFlow_UML_submitted.drawio.png`)
+- **Assignment 6**: System Sequence Diagrams (`docs/ProjectFlow_Assignment_6_Sequence_Diagrams.docx`)
+- **Experiments 5 & 6**: Structural and Dynamic Modeling Report (`docs/ProjectFlow_Experiments_05_06.docx`)
+- **Interactive OpenAPI Specification**: `APIs.yml`
 
 ## Contributors
 
+- **Nandini Kanaujiya** — Project Lead & Developer
 - **Alok Mishra** — Collaborator
 
 ## License
 
-This project is currently configured without a specific license file in the repository root.
+This project is open-source under the MIT License.
