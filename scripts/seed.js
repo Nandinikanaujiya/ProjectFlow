@@ -7,7 +7,221 @@ async function seed() {
   // 1. Auth Service Database (auth_db)
   const authDb = await createDatabase('seed-auth', 'auth_db');
   const usersCol = authDb.collection('users');
+  const instCol = authDb.collection('institutions');
+  const branchCol = authDb.collection('branches');
+  const batchCol = authDb.collection('batches');
+  const sessionCol = authDb.collection('academic_sessions');
+  const membershipCol = authDb.collection('institution_memberships');
+
   await usersCol.deleteMany({});
+  await instCol.deleteMany({});
+  await branchCol.deleteMany({});
+  await batchCol.deleteMany({});
+  await sessionCol.deleteMany({});
+  await membershipCol.deleteMany({});
+
+  const instIdIIITV = 'inst-iiitv';
+  const instIdNVIT = 'inst-nvit';
+  const instIdSJU = 'inst-sju';
+
+  const institutions = [
+    {
+      _id: instIdIIITV,
+      institutionId: instIdIIITV,
+      name: 'Indian Institute of Information Technology Vadodara',
+      normalizedName: 'indian institute of information technology vadodara',
+      type: 'college',
+      city: 'Gandhinagar',
+      normalizedCity: 'gandhinagar',
+      state: 'Gujarat',
+      country: 'India',
+      address: 'c/o Block No. 9, Government Engineering College, Sector 28, Gandhinagar, Gujarat 382028',
+      website: 'http://iiitvadodara.ac.in',
+      description: 'Indian Institute of Information Technology Vadodara (IIITV) is an Institute of National Importance established by an Act of Parliament and the Ministry of Education, Government of India. The institute offers undergraduate, postgraduate, and doctoral programs in cutting-edge computing and software systems.',
+      logoUrl: 'https://images.unsplash.com/photo-1562774053-701939374585?w=200',
+      coverUrl: 'https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=1200',
+      videoUrl: '',
+      gallery: [
+        'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=800',
+        'https://images.unsplash.com/photo-1562774053-701939374585?w=800',
+        'https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=800'
+      ],
+      status: 'active',
+      createdAt: new Date().toISOString()
+    },
+    {
+      _id: instIdNVIT,
+      institutionId: instIdNVIT,
+      name: 'North Valley Institute of Technology',
+      normalizedName: 'north valley institute of technology',
+      type: 'college',
+      city: 'Bengaluru',
+      normalizedCity: 'bengaluru',
+      state: 'Karnataka',
+      country: 'India',
+      address: 'Tech Park Road, Whitefield, Bengaluru, Karnataka 560066',
+      website: 'https://nvit.edu.in',
+      description: 'A premier engineering institution specializing in artificial intelligence, cloud architectures, and autonomous systems.',
+      logoUrl: 'https://images.unsplash.com/photo-1592280771190-4e29c045614d?w=200',
+      coverUrl: 'https://images.unsplash.com/photo-1498243691581-b145c3f54a5a?w=1200',
+      videoUrl: '',
+      gallery: [
+        'https://images.unsplash.com/photo-1498243691581-b145c3f54a5a?w=800'
+      ],
+      status: 'active',
+      createdAt: new Date().toISOString()
+    },
+    {
+      _id: instIdSJU,
+      institutionId: instIdSJU,
+      name: 'St. Jude University',
+      normalizedName: 'st. jude university',
+      type: 'university',
+      city: 'Pune',
+      normalizedCity: 'pune',
+      state: 'Maharashtra',
+      country: 'India',
+      address: 'University Hills, Symbiosis Path, Pune, Maharashtra 411004',
+      website: 'https://stjude.edu',
+      description: 'Multi-disciplinary university with leading programs in software development, cybersecurity, and data sciences.',
+      logoUrl: 'https://images.unsplash.com/photo-1546410531-bb4caa6b424d?w=200',
+      coverUrl: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=1200',
+      videoUrl: '',
+      gallery: [
+        'https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=800'
+      ],
+      status: 'active',
+      createdAt: new Date().toISOString()
+    }
+  ];
+  await instCol.insertMany(institutions);
+
+  const branchIdCSE = 'branch-cse';
+  const branchIdIT = 'branch-it';
+  const branchIdAIDS = 'branch-ai';
+  const branchIdSE = 'branch-se';
+
+  const branches = [
+    {
+      _id: branchIdCSE,
+      institutionId: instIdIIITV,
+      name: 'Computer Science & Engineering',
+      normalizedName: 'computer science & engineering',
+      code: 'CSE',
+      programs: ['B.Tech', 'M.Tech', 'MCA', 'PhD'],
+      status: 'active',
+      createdAt: new Date().toISOString()
+    },
+    {
+      _id: branchIdIT,
+      institutionId: instIdIIITV,
+      name: 'Information Technology',
+      normalizedName: 'information technology',
+      code: 'IT',
+      programs: ['B.Tech', 'M.Tech'],
+      status: 'active',
+      createdAt: new Date().toISOString()
+    },
+    {
+      _id: branchIdAIDS,
+      institutionId: instIdNVIT,
+      name: 'Artificial Intelligence & Data Science',
+      normalizedName: 'artificial intelligence & data science',
+      code: 'AI&DS',
+      programs: ['B.Tech', 'M.Tech'],
+      status: 'active',
+      createdAt: new Date().toISOString()
+    },
+    {
+      _id: branchIdSE,
+      institutionId: instIdSJU,
+      name: 'Software Engineering',
+      normalizedName: 'software engineering',
+      code: 'SE',
+      programs: ['B.Tech', 'M.Tech'],
+      status: 'active',
+      createdAt: new Date().toISOString()
+    }
+  ];
+  await branchCol.insertMany(branches);
+
+  const sessionId2026 = 'session-2026-2027';
+  const sessionId2025 = 'session-2025-2026';
+
+  const sessions = [
+    {
+      _id: sessionId2026,
+      institutionId: instIdIIITV,
+      name: '2026–2027',
+      startYear: 2026,
+      endYear: 2027,
+      status: 'active',
+      createdAt: new Date().toISOString()
+    },
+    {
+      _id: sessionId2025,
+      institutionId: instIdIIITV,
+      name: '2025–2026',
+      startYear: 2025,
+      endYear: 2026,
+      status: 'active',
+      createdAt: new Date().toISOString()
+    },
+    {
+      _id: 'session-nvit-2026',
+      institutionId: instIdNVIT,
+      name: '2026–2027',
+      startYear: 2026,
+      endYear: 2027,
+      status: 'active',
+      createdAt: new Date().toISOString()
+    },
+    {
+      _id: 'session-sju-2026',
+      institutionId: instIdSJU,
+      name: '2026–2027',
+      startYear: 2026,
+      endYear: 2027,
+      status: 'active',
+      createdAt: new Date().toISOString()
+    }
+  ];
+  await sessionCol.insertMany(sessions);
+
+  const batchIdMCA = 'batch-mca-2026';
+  const batchIdBTech = 'batch-btech-cse-2025';
+
+  const batches = [
+    {
+      _id: batchIdMCA,
+      institutionId: instIdIIITV,
+      name: 'MCA 2026-2028',
+      normalizedName: 'mca 2026-2028',
+      branchId: branchIdCSE,
+      branchName: 'Computer Science & Engineering',
+      sessionId: sessionId2026,
+      sessionName: '2026–2027',
+      cohortYear: 2026,
+      description: 'Master of Computer Applications cohort 2026-2028 (3rd Semester)',
+      status: 'active',
+      createdAt: new Date().toISOString()
+    },
+    {
+      _id: batchIdBTech,
+      institutionId: instIdIIITV,
+      name: 'B.Tech CSE 2025-2029',
+      normalizedName: 'b.tech cse 2025-2029',
+      branchId: branchIdCSE,
+      branchName: 'Computer Science & Engineering',
+      sessionId: sessionId2025,
+      sessionName: '2025–2026',
+      cohortYear: 2025,
+      description: 'Bachelor of Technology CSE cohort 2025-2029',
+      status: 'active',
+      createdAt: new Date().toISOString()
+    }
+  ];
+  await batchCol.insertMany(batches);
 
   const defaultPasswordHash = await bcrypt.hash('password123', 10);
   const adminPasswordHash = await bcrypt.hash('admin123', 10);
@@ -20,6 +234,10 @@ async function seed() {
       role: 'Coordinator',
       roles: ['Coordinator'],
       status: 'active',
+      institutionId: instIdIIITV,
+      branchId: branchIdCSE,
+      designation: 'Head of Department & Capstone Coordinator',
+      bio: 'Senior Professor and Academic Coordinator overseeing academic capstone projects, curriculum execution, and faculty assignments.',
       department: 'Computer Science & Engineering',
       createdAt: new Date().toISOString()
     },
@@ -29,6 +247,10 @@ async function seed() {
       passwordHash: adminPasswordHash,
       role: 'Admin',
       status: 'active',
+      institutionId: instIdIIITV,
+      branchId: branchIdCSE,
+      designation: 'Director of Academic Affairs',
+      bio: 'Institutional oversight, department accreditations, and capstone compliance.',
       department: 'Academic Administration & Capstone Oversight',
       createdAt: new Date().toISOString()
     },
@@ -38,6 +260,10 @@ async function seed() {
       passwordHash: defaultPasswordHash,
       role: 'Faculty',
       status: 'active',
+      institutionId: instIdIIITV,
+      branchId: branchIdCSE,
+      designation: 'Associate Professor - Systems & Networking',
+      bio: 'Specialist in distributed systems, operating systems, and network protocols.',
       department: 'Computer Science - Systems & Networking',
       createdAt: new Date().toISOString()
     },
@@ -47,6 +273,10 @@ async function seed() {
       passwordHash: defaultPasswordHash,
       role: 'Faculty',
       status: 'active',
+      institutionId: instIdIIITV,
+      branchId: branchIdCSE,
+      designation: 'Professor - Software Architecture',
+      bio: 'Domain expert in microservice architectures and software design.',
       department: 'Computer Science - Software Architecture',
       createdAt: new Date().toISOString()
     },
@@ -56,6 +286,10 @@ async function seed() {
       passwordHash: defaultPasswordHash,
       role: 'Faculty',
       status: 'active',
+      institutionId: instIdIIITV,
+      branchId: branchIdCSE,
+      designation: 'Assistant Professor - Web & Cloud Systems',
+      bio: 'Course instructor for CS543 Web Services and Cloud Systems.',
       department: 'Computer Science - Web & Cloud Systems',
       createdAt: new Date().toISOString()
     },
@@ -65,6 +299,10 @@ async function seed() {
       passwordHash: defaultPasswordHash,
       role: 'Faculty',
       status: 'active',
+      institutionId: instIdIIITV,
+      branchId: branchIdCSE,
+      designation: 'Associate Professor - Algorithms & Theory',
+      bio: 'Course instructor for CS541 Design and Analysis of Algorithms.',
       department: 'Computer Science - Algorithms & Theory',
       createdAt: new Date().toISOString()
     },
@@ -74,6 +312,10 @@ async function seed() {
       passwordHash: defaultPasswordHash,
       role: 'Faculty',
       status: 'active',
+      institutionId: instIdIIITV,
+      branchId: branchIdCSE,
+      designation: 'Associate Professor - Data Engineering',
+      bio: 'Course instructor for CS542 Database Systems.',
       department: 'Computer Science - Data Engineering',
       createdAt: new Date().toISOString()
     },
@@ -83,6 +325,10 @@ async function seed() {
       passwordHash: defaultPasswordHash,
       role: 'Faculty',
       status: 'active',
+      institutionId: instIdIIITV,
+      branchId: branchIdCSE,
+      designation: 'Assistant Professor - Software Engineering',
+      bio: 'Course instructor for CS544 Software Engineering.',
       department: 'Computer Science - Software Engineering',
       createdAt: new Date().toISOString()
     },
@@ -92,6 +338,8 @@ async function seed() {
       passwordHash: defaultPasswordHash,
       role: 'Student',
       status: 'active',
+      institutionId: instIdIIITV,
+      branchId: branchIdCSE,
       department: 'Computer Science & Engineering',
       rollNumber: '20251651001',
       batch: '2026-2028',
@@ -103,6 +351,8 @@ async function seed() {
       passwordHash: defaultPasswordHash,
       role: 'Student',
       status: 'active',
+      institutionId: instIdIIITV,
+      branchId: branchIdCSE,
       department: 'Computer Science & Engineering',
       rollNumber: '20251651013',
       batch: '2026-2028',
@@ -114,6 +364,8 @@ async function seed() {
       passwordHash: defaultPasswordHash,
       role: 'Student',
       status: 'active',
+      institutionId: instIdIIITV,
+      branchId: branchIdCSE,
       department: 'Computer Science & Engineering',
       rollNumber: '20251651013',
       batch: '2026-2028',
@@ -125,6 +377,8 @@ async function seed() {
       passwordHash: defaultPasswordHash,
       role: 'Student',
       status: 'active',
+      institutionId: instIdIIITV,
+      branchId: branchIdCSE,
       department: 'Computer Science & Engineering',
       rollNumber: '20251651002',
       batch: '2026-2028',
@@ -136,6 +390,8 @@ async function seed() {
       passwordHash: defaultPasswordHash,
       role: 'Student',
       status: 'active',
+      institutionId: instIdIIITV,
+      branchId: branchIdCSE,
       department: 'Computer Science & Engineering',
       rollNumber: '20251651003',
       batch: '2026-2028',
@@ -147,6 +403,8 @@ async function seed() {
       passwordHash: defaultPasswordHash,
       role: 'Student',
       status: 'active',
+      institutionId: instIdIIITV,
+      branchId: branchIdCSE,
       department: 'Computer Science & Engineering',
       rollNumber: '20251651004',
       batch: '2026-2028',
@@ -157,7 +415,25 @@ async function seed() {
   await usersCol.insertMany(users);
   const studentAlex = await usersCol.findOne({ email: 'alex.chen@student.edu' });
   const facultyHarrison = await usersCol.findOne({ email: 'dr.harrison@projectflow.edu' });
-  console.log('✓ Seeded users into auth_db (1 Admin, 6 Faculty, 5 Students)');
+  const coordinatorVance = await usersCol.findOne({ email: 'coordinator@projectflow.edu' });
+
+  // Seed approved institution memberships for students & faculty
+  const allUsers = await usersCol.find({ institutionId: instIdIIITV }).toArray();
+  const memberships = allUsers.map(u => ({
+    _id: 'mem_' + u._id,
+    institutionId: instIdIIITV,
+    branchId: branchIdCSE,
+    branchName: 'Computer Science & Engineering',
+    userId: String(u._id),
+    role: u.role,
+    status: 'approved',
+    requestedAt: new Date(Date.now() - 86400000 * 7).toISOString(),
+    reviewedBy: String(coordinatorVance._id),
+    reviewedAt: new Date(Date.now() - 86400000 * 6).toISOString()
+  }));
+  await membershipCol.insertMany(memberships);
+
+  console.log('✓ Seeded institutions, branches, sessions, batches, memberships, and users into auth_db');
 
   // 2. Project Service Database (project_db)
   const projDb = await createDatabase('seed-proj', 'project_db');
@@ -170,6 +446,7 @@ async function seed() {
   const coursesCol = projDb.collection('courses');
   const announcementsCol = projDb.collection('announcements');
   const courseTeamsCol = projDb.collection('courseTeams');
+  const assignmentsCol = projDb.collection('faculty_assignments');
 
   await projectsCol.deleteMany({});
   await teamCol.deleteMany({});
@@ -180,15 +457,23 @@ async function seed() {
   await coursesCol.deleteMany({});
   await announcementsCol.deleteMany({});
   await courseTeamsCol.deleteMany({});
+  await assignmentsCol.deleteMany({});
 
   // Seed Academic Courses
   const courses = [
     {
       code: 'CS543',
       name: 'Web Services',
+      institutionId: instIdIIITV,
+      branchId: branchIdCSE,
+      branchName: 'Computer Science & Engineering',
+      program: 'MCA',
+      batchId: batchIdMCA,
+      batch: 'MCA 2026-2028',
+      sessionId: sessionId2026,
+      sessionName: '2026–2027',
       facultyName: 'Dr. R. Sharma',
       facultyEmail: 'dr.sharma@projectflow.edu',
-      batch: '2026-2028',
       semester: '3rd Semester',
       department: 'Computer Science & Engineering',
       color: '#0284c7',
@@ -229,9 +514,16 @@ async function seed() {
     {
       code: 'CS541',
       name: 'Design and Analysis of Algorithms',
+      institutionId: instIdIIITV,
+      branchId: branchIdCSE,
+      branchName: 'Computer Science & Engineering',
+      program: 'MCA',
+      batchId: batchIdMCA,
+      batch: 'MCA 2026-2028',
+      sessionId: sessionId2026,
+      sessionName: '2026–2027',
       facultyName: 'Dr. P. Singh',
       facultyEmail: 'dr.singh@projectflow.edu',
-      batch: '2026-2028',
       semester: '3rd Semester',
       department: 'Computer Science & Engineering',
       color: '#8b5cf6',
@@ -272,9 +564,16 @@ async function seed() {
     {
       code: 'CS542',
       name: 'Database Systems',
+      institutionId: instIdIIITV,
+      branchId: branchIdCSE,
+      branchName: 'Computer Science & Engineering',
+      program: 'MCA',
+      batchId: batchIdMCA,
+      batch: 'MCA 2026-2028',
+      sessionId: sessionId2026,
+      sessionName: '2026–2027',
       facultyName: 'Dr. M. Verma',
       facultyEmail: 'dr.verma@projectflow.edu',
-      batch: '2026-2028',
       semester: '3rd Semester',
       department: 'Computer Science & Engineering',
       color: '#f97316',
@@ -314,9 +613,16 @@ async function seed() {
     {
       code: 'CS544',
       name: 'Software Engineering',
+      institutionId: instIdIIITV,
+      branchId: branchIdCSE,
+      branchName: 'Computer Science & Engineering',
+      program: 'MCA',
+      batchId: batchIdMCA,
+      batch: 'MCA 2026-2028',
+      sessionId: sessionId2026,
+      sessionName: '2026–2027',
       facultyName: 'Dr. S. Nair',
       facultyEmail: 'dr.nair@projectflow.edu',
-      batch: '2026-2028',
       semester: '3rd Semester',
       department: 'Computer Science & Engineering',
       color: '#10b981',
@@ -356,6 +662,111 @@ async function seed() {
   ];
   await coursesCol.insertMany(courses);
   console.log('✓ Seeded 4 academic courses into project_db');
+
+  const courseCS543 = await coursesCol.findOne({ code: 'CS543' });
+  const courseCS541 = await coursesCol.findOne({ code: 'CS541' });
+  const courseCS542 = await coursesCol.findOne({ code: 'CS542' });
+  const courseCS544 = await coursesCol.findOne({ code: 'CS544' });
+
+  const facultySharma = await usersCol.findOne({ email: 'dr.sharma@projectflow.edu' });
+  const facultySingh = await usersCol.findOne({ email: 'dr.singh@projectflow.edu' });
+  const facultyVerma = await usersCol.findOne({ email: 'dr.verma@projectflow.edu' });
+  const facultyNair = await usersCol.findOne({ email: 'dr.nair@projectflow.edu' });
+
+  // Update courses with faculty IDs
+  await coursesCol.updateOne({ _id: courseCS543._id }, { $set: { facultyId: String(facultySharma._id) } });
+  await coursesCol.updateOne({ _id: courseCS541._id }, { $set: { facultyId: String(facultySingh._id) } });
+  await coursesCol.updateOne({ _id: courseCS542._id }, { $set: { facultyId: String(facultyVerma._id) } });
+  await coursesCol.updateOne({ _id: courseCS544._id }, { $set: { facultyId: String(facultyNair._id) } });
+
+  const assignments = [
+    {
+      _id: 'assign_cs543',
+      institutionId: instIdIIITV,
+      courseId: courseCS543._id,
+      courseCode: 'CS543',
+      courseName: 'Web Services',
+      facultyId: String(facultySharma._id),
+      facultyName: facultySharma.name,
+      facultyEmail: facultySharma.email,
+      branchId: branchIdCSE,
+      branchName: 'Computer Science & Engineering',
+      batchId: batchIdMCA,
+      batchName: 'MCA 2026-2028',
+      sessionId: sessionId2026,
+      sessionName: '2026–2027',
+      semester: '3rd Semester',
+      assignedById: String(coordinatorVance._id),
+      assignedByName: coordinatorVance.name,
+      status: 'active',
+      createdAt: new Date().toISOString()
+    },
+    {
+      _id: 'assign_cs541',
+      institutionId: instIdIIITV,
+      courseId: courseCS541._id,
+      courseCode: 'CS541',
+      courseName: 'Design and Analysis of Algorithms',
+      facultyId: String(facultySingh._id),
+      facultyName: facultySingh.name,
+      facultyEmail: facultySingh.email,
+      branchId: branchIdCSE,
+      branchName: 'Computer Science & Engineering',
+      batchId: batchIdMCA,
+      batchName: 'MCA 2026-2028',
+      sessionId: sessionId2026,
+      sessionName: '2026–2027',
+      semester: '3rd Semester',
+      assignedById: String(coordinatorVance._id),
+      assignedByName: coordinatorVance.name,
+      status: 'active',
+      createdAt: new Date().toISOString()
+    },
+    {
+      _id: 'assign_cs542',
+      institutionId: instIdIIITV,
+      courseId: courseCS542._id,
+      courseCode: 'CS542',
+      courseName: 'Database Systems',
+      facultyId: String(facultyVerma._id),
+      facultyName: facultyVerma.name,
+      facultyEmail: facultyVerma.email,
+      branchId: branchIdCSE,
+      branchName: 'Computer Science & Engineering',
+      batchId: batchIdMCA,
+      batchName: 'MCA 2026-2028',
+      sessionId: sessionId2026,
+      sessionName: '2026–2027',
+      semester: '3rd Semester',
+      assignedById: String(coordinatorVance._id),
+      assignedByName: coordinatorVance.name,
+      status: 'active',
+      createdAt: new Date().toISOString()
+    },
+    {
+      _id: 'assign_cs544',
+      institutionId: instIdIIITV,
+      courseId: courseCS544._id,
+      courseCode: 'CS544',
+      courseName: 'Software Engineering',
+      facultyId: String(facultyNair._id),
+      facultyName: facultyNair.name,
+      facultyEmail: facultyNair.email,
+      branchId: branchIdCSE,
+      branchName: 'Computer Science & Engineering',
+      batchId: batchIdMCA,
+      batchName: 'MCA 2026-2028',
+      sessionId: sessionId2026,
+      sessionName: '2026–2027',
+      semester: '3rd Semester',
+      assignedById: String(coordinatorVance._id),
+      assignedByName: coordinatorVance.name,
+      status: 'active',
+      createdAt: new Date().toISOString()
+    }
+  ];
+  await assignmentsCol.insertMany(assignments);
+  console.log('✓ Seeded faculty assignments into project_db');
 
   const announcements = [
     {

@@ -390,6 +390,10 @@ app.get('/institutions/:id', async (req, res) => {
 
 app.get('/institutions/:id/membership', authenticate, async (req, res) => {
   try {
+    const user = await usersCollection.findOne({ _id: req.user.id });
+    if (user && String(user.institutionId) === String(req.params.id)) {
+      return res.json({ status: 'approved' });
+    }
     const membership = await membershipsCollection.findOne({ institutionId: req.params.id, userId: String(req.user.id) });
     res.json({ status: membership?.status || 'none' });
   } catch (err) { res.status(500).json({ error: err.message }); }
@@ -444,8 +448,9 @@ app.post('/institutions', authenticate, requireCoordinator, async (req, res) => 
 app.get('/coordinator/overview', authenticate, requireCoordinator, async (req, res) => {
   try {
     const scope = coordinatorInstitutionFilter(req);
+    const instScope = req.user.role === 'Admin' ? {} : { $or: [{ _id: req.user.institutionId }, { institutionId: req.user.institutionId }] };
     const [institutions, branches, batches, sessions, faculty, coordinators] = await Promise.all([
-      institutionsCollection.find(scope).toArray(), branchesCollection.find(scope).toArray(), batchesCollection.find(scope).toArray(),
+      institutionsCollection.find(instScope).toArray(), branchesCollection.find(scope).toArray(), batchesCollection.find(scope).toArray(),
       sessionsCollection.find(scope).toArray(), usersCollection.find({ ...scope, role: 'Faculty' }).toArray(),
       usersCollection.find(scope).toArray()
     ]);

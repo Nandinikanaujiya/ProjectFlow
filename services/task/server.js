@@ -125,13 +125,14 @@ app.delete('/tasks/:id', authenticate, async (req, res) => {
   }
 });
 
-// Get tasks for a project with filtering
-app.get('/projects/:projectId/tasks', authenticate, async (req, res) => {
+// Get tasks (all, by query, or by project) with filtering
+app.get(['/tasks', '/projects/:projectId/tasks', '/tasks/projects/:projectId/tasks'], authenticate, async (req, res) => {
   try {
-    const { projectId } = req.params;
+    const projectId = req.params.projectId || req.query.projectId;
     const { status, priority, assigneeId } = req.query;
 
-    const filter = { projectId };
+    const filter = {};
+    if (projectId && projectId !== 'all') filter.projectId = projectId;
     if (status && status !== 'all') filter.status = status;
     if (priority && priority !== 'all') filter.priority = priority;
     if (assigneeId && assigneeId !== 'all') filter.assigneeId = assigneeId;

@@ -102,11 +102,15 @@ app.post('/evaluations', authenticate, authorizeRoles('Faculty', 'Admin'), async
   }
 });
 
-// Get evaluations for a project
-app.get('/evaluations/:projectId', authenticate, async (req, res) => {
+// Get evaluations (all, by query, or by projectId)
+app.get(['/evaluations', '/evaluations/:projectId'], authenticate, async (req, res) => {
   try {
-    const { projectId } = req.params;
-    const evaluations = await evaluationsCollection.find({ projectId }).sort({ evaluatedAt: -1 }).toArray();
+    const projectId = req.params.projectId || req.query.projectId;
+    const filter = {};
+    if (projectId && projectId !== 'all') {
+      filter.projectId = projectId;
+    }
+    const evaluations = await evaluationsCollection.find(filter).sort({ evaluatedAt: -1 }).toArray();
     res.json(evaluations);
   } catch (err) {
     res.status(500).json({ error: err.message });
