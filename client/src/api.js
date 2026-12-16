@@ -27,7 +27,16 @@ export function setUser(user) {
   }
 }
 
+const isStaticDemo =
+  import.meta.env.VITE_DEMO_MODE === 'true' ||
+  (!import.meta.env.VITE_API_URL &&
+    typeof window !== 'undefined' &&
+    window.location.hostname.endsWith('github.io'));
+
 async function request(endpoint, options = {}, fallbackFn = null) {
+  if (isStaticDemo && fallbackFn) {
+    return await fallbackFn();
+  }
   try {
     const token = getToken();
     const headers = {
